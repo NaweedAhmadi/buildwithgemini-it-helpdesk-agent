@@ -37,6 +37,23 @@ Clicking *"Ask Assistant"* smooth-slides the AI chat panel onto the right side o
 
 ---
 
+## 🛠️ Project Skills & Agent Capabilities
+
+All custom skills used to build, memory-enable, test, deploy, and record this agent are committed in the [`.agents/skills/`](.agents/skills/) directory:
+
+| Skill | Directory | Description |
+| --- | --- | --- |
+| 🌐 **`build-agent-frontend`** | [`.agents/skills/build-agent-frontend/`](.agents/skills/build-agent-frontend/) | FastAPI proxy & A2UI web frontend architecture connected over A2A protocol and deployed to Cloud Run. |
+| 🧠 **`setup-memory-bank`** | [`.agents/skills/setup-memory-bank/`](.agents/skills/setup-memory-bank/) | Persistent cross-session long-term memory integration using Vertex AI Memory Bank. |
+| 🎨 **`enable-a2ui`** | [`.agents/skills/enable-a2ui/`](.agents/skills/enable-a2ui/) | Renders rich UI cards, rows, columns, and badges natively in the web UI. |
+| 📦 **`publish-to-github`** | [`.agents/skills/publish-to-github/`](.agents/skills/publish-to-github/) | GitHub device-flow authentication, secret scanning, repository creation, and swag submission form builder. |
+| 🎥 **`record-demo`** | [`.agents/skills/record-demo/`](.agents/skills/record-demo/) | Playwright browser automation script for recording web dashboard demo videos. |
+| 📚 **`build-rag`** | [`.agents/skills/build-rag/`](.agents/skills/build-rag/) | Retrieval-Augmented Generation grounding using Vertex AI RAG Engine serverless corpora. |
+| 🎯 **`pick-your-agent-project`** | [`.agents/skills/pick-your-agent-project/`](.agents/skills/pick-your-agent-project/) | Design brief and architecture planner for agentic applications. |
+| 🔧 **`troubleshoot-lab-setup`** | [`.agents/skills/troubleshoot-lab-setup/`](.agents/skills/troubleshoot-lab-setup/) | Diagnostic workflows for IAM roles (`roles/aiplatform.user`), ADC credentials, and Cloud Run auth. |
+
+---
+
 ## 🚀 Key Features
 
 * **🏢 Multi-Team Automated Ticket Routing**:
@@ -95,6 +112,8 @@ Clicking *"Ask Assistant"* smooth-slides the AI chat panel onto the right side o
 
 ```
 it-helpdesk-agent/
+├── .agents/
+│   └── skills/                # Agent capabilities & skills suite
 ├── app/
 │   ├── agent.py               # Core ADK agent, tools (KB search, ticket assignment), & memory callbacks
 │   └── knowledge_base_seed.json # Structured seed data for Network, App, and Electronics categories
