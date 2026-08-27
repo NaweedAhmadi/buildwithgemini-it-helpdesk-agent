@@ -4,6 +4,39 @@ An autonomous, multi-team IT Helpdesk & Triage Agent built with **Google Agent D
 
 ---
 
+## 🎬 Demo Video
+
+Watch the agent in action navigating the interactive triage dashboard, querying the self-service Knowledge Base, and executing tool calls for automated ticket routing:
+
+https://github.com/user-attachments/assets/demo.mp4
+
+> *Video file: [`docs/images/demo.mp4`](docs/images/demo.mp4)*
+
+---
+
+## 📸 Interface Screenshots
+
+### 1. Interactive Triage Dashboard
+Dark-mode system dashboard displaying 4 live category cards (**Network**, **Application**, **Electronics**, and **Knowledge Base**) with real-time open ticket counters.
+
+![IT Helpdesk Dashboard Overview](docs/images/dashboard_overview.png)
+
+---
+
+### 2. Category Ticket Modal View
+Clicking any category card opens an interactive drawer displaying active tickets, priorities, user metadata, and direct *"Ask Assistant"* action buttons.
+
+![Category Open Tickets Modal](docs/images/tickets_modal.png)
+
+---
+
+### 3. Slide-out AI Assistant Chat & Tool Execution
+Clicking *"Ask Assistant"* smooth-slides the AI chat panel onto the right side of the screen, querying the Knowledge Base or executing backend tool calls to assign tickets.
+
+![AI Assistant Slide-out Chat Panel](docs/images/assistant_chat.png)
+
+---
+
 ## 🚀 Key Features
 
 * **🏢 Multi-Team Automated Ticket Routing**:
@@ -70,6 +103,8 @@ it-helpdesk-agent/
 │   ├── requirements.txt       # Frontend dependencies (a2a-sdk, fastapi, uvicorn)
 │   └── static/
 │       └── index.html         # Interactive Triage Dashboard & A2UI card renderer
+├── docs/
+│   └── images/                # Demo video & interface screenshots
 ├── project_brief.md           # Project architecture & brief document
 ├── agents-cli-manifest.yaml   # Agent manifest configuration
 └── pyproject.toml             # Python package dependencies & ADK version
