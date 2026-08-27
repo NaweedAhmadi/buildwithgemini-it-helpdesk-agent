@@ -1,0 +1,151 @@
+{
+  "categories": [
+    {
+      "category_id": "CAT-NET",
+      "category_name": "Network",
+      "assigned_team": "Network Team",
+      "description": "Infrastructure, connectivity, routers, switches, subnets, and remote access",
+      "subcategories": [
+        {
+          "subcategory_id": "NET-WIFI",
+          "name": "Wi-Fi & Wireless Connectivity",
+          "keywords": ["wifi", "wireless", "ssid", "corp-secure", "signal drop"],
+          "articles": [
+            {
+              "kb_id": "KB-NET-001",
+              "title": "Connecting to Enterprise Corp-Secure Wi-Fi",
+              "quick_solution": "1. Select SSID 'Corp-Secure'. 2. Authenticate with WPA2/WPA3-Enterprise using SSO username & password. 3. Accept security certificate.",
+              "escalate_if": "Certificate invalid or radius server timeout occurs."
+            },
+            {
+              "kb_id": "KB-NET-002",
+              "title": "Resolving Frequent Wi-Fi Disconnections",
+              "quick_solution": "1. Forget 'Corp-Secure' network. 2. Update wireless card drivers. 3. Ensure 5GHz band priority in adapter settings.",
+              "escalate_if": "Issue affects multiple users in the same zone."
+            }
+          ]
+        },
+        {
+          "subcategory_id": "NET-VPN",
+          "name": "VPN & Remote Access",
+          "keywords": ["vpn", "globalprotect", "remote access", "split tunnel", "tunnel timeout"],
+          "articles": [
+            {
+              "kb_id": "KB-NET-003",
+              "title": "Remote Access VPN Authentication Failure",
+              "quick_solution": "1. Open GlobalProtect/Cisco AnyConnect client. 2. Verify portal address: `vpn.company.com`. 3. Clear cached credentials and complete 2FA challenge.",
+              "escalate_if": "User MFA is locked out or gateway is unreachable."
+            }
+          ]
+        },
+        {
+          "subcategory_id": "NET-IP",
+          "name": "IP Address & DNS Issues",
+          "keywords": ["dns", "dhcp", "ip conflict", "subnet", "gateway unreachable"],
+          "articles": [
+            {
+              "kb_id": "KB-NET-004",
+              "title": "Flushing DNS and Renewing DHCP Lease",
+              "quick_solution": "1. Open Terminal/CMD. 2. Run `ipconfig /flushdns` followed by `ipconfig /renew` (Windows) or `sudo killall -HUP mDNSResponder` (macOS).",
+              "escalate_if": "IP assigned starts with 169.254.x.x (APIPA failure)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_id": "CAT-APP",
+      "category_name": "Application",
+      "assigned_team": "Application Team",
+      "description": "Enterprise software, SaaS platforms, SSO, email, and databases",
+      "subcategories": [
+        {
+          "subcategory_id": "APP-SSO",
+          "name": "SSO & Identity Authentication",
+          "keywords": ["sso", "okta", "google login", "mfa reset", "password expire"],
+          "articles": [
+            {
+              "kb_id": "KB-APP-001",
+              "title": "Fixing SSO Infinite Redirect Loop",
+              "quick_solution": "1. Clear browser cookies and cache for company domain. 2. Open an Incognito window and retry login via `sso.company.com`.",
+              "escalate_if": "User account status shows 'SUSPENDED' in Identity Directory."
+            }
+          ]
+        },
+        {
+          "subcategory_id": "APP-EMAIL",
+          "name": "Email & Calendar Synchronization",
+          "keywords": ["email", "outlook", "gmail", "mailbox full", "calendar sync"],
+          "articles": [
+            {
+              "kb_id": "KB-APP-002",
+              "title": "Outlook / Mailbox Sync Stalled",
+              "quick_solution": "1. Verify webmail is accessible via browser. 2. In Outlook, select Send/Receive tab -> Work Offline -> Toggle back to Online.",
+              "escalate_if": "Webmail is also inaccessible or mailbox exceeds quota limit."
+            }
+          ]
+        },
+        {
+          "subcategory_id": "APP-SAAS",
+          "name": "SaaS & Productivity Tools",
+          "keywords": ["slack", "jira", "confluence", "github", "permission denied"],
+          "articles": [
+            {
+              "kb_id": "KB-APP-003",
+              "title": "Requesting Tool Access Permissions",
+              "quick_solution": "1. Log into Access Portal (`access.company.com`). 2. Search for target app (e.g. Jira Project) and click 'Request License'.",
+              "escalate_if": "Approval is stuck past 48 hours."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_id": "CAT-ELE",
+      "category_name": "Electronics (Phones & Cameras)",
+      "assigned_team": "Electronics Team",
+      "description": "VoIP desk phones, IP security cameras, badge readers, and AV peripherals",
+      "subcategories": [
+        {
+          "subcategory_id": "ELE-VOIP",
+          "name": "VoIP Desk Phones",
+          "keywords": ["voip", "desk phone", "blank display", "no dial tone", "sip error"],
+          "articles": [
+            {
+              "kb_id": "KB-ELE-001",
+              "title": "VoIP Desk Phone Power Cycle & PoE Reset",
+              "quick_solution": "1. Disconnect the RJ-45 Ethernet/PoE cable from the back 'LAN' port of the phone. 2. Wait 10 seconds. 3. Firmly re-insert cable until PoE link light activates.",
+              "escalate_if": "Screen remains completely black or shows 'SIP Registration Failed'."
+            }
+          ]
+        },
+        {
+          "subcategory_id": "ELE-CAM",
+          "name": "IP Security Cameras & Surveillance",
+          "keywords": ["camera", "cctv", "nvr", "security feed", "video stream offline"],
+          "articles": [
+            {
+              "kb_id": "KB-ELE-002",
+              "title": "Restoring Offline Security Camera Feed",
+              "quick_solution": "1. Access Security Portal (`https://cam-portal.local`). 2. Navigate to Device Manager -> Select Camera ID -> Soft Reboot Stream.",
+              "escalate_if": "PoE port status on switch shows fault red LED."
+            }
+          ]
+        },
+        {
+          "subcategory_id": "ELE-PER",
+          "name": "Monitors & Docking Stations",
+          "keywords": ["monitor", "displayport", "hdmi", "docking station", "no signal"],
+          "articles": [
+            {
+              "kb_id": "KB-ELE-003",
+              "title": "Dual Display / Docking Station Signal Drop",
+              "quick_solution": "1. Unplug USB-C / Thunderbolt host cable from laptop. 2. Power cycle the docking station wall adapter. 3. Re-plug host cable.",
+              "escalate_if": "Display remains blank or monitor hardware power LED does not light up."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
